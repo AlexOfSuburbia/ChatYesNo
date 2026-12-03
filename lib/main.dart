@@ -11,7 +11,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       //Llamamos a la clase creada para el tema. SI DA ERROR MIRAR SI PUDEN SER LOS IMPORT
-      theme: AppTheme(selectedColor: 0).theme(), 
+      theme: AppTheme(selectedColor: 1).theme(), 
       debugShowCheckedModeBanner: false, //Quitamos la pegatina dl Debug de la esquina
       title: 'Material App',
       home: ChatScreen(), //Llama a la clase donde cramos a pantalla
