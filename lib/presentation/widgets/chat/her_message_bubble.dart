@@ -39,7 +39,8 @@ class _ImageBubble
         {
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size; //Objeto Size: Para darle dimensiones
+    final size = MediaQuery.of(context)
+        .size; //Objeto Size: Para darle dimensiones
 
     return ClipRRect(
       //Para poder redondear la imagen
@@ -48,9 +49,20 @@ class _ImageBubble
         'https://yesno.wtf/assets/no/13-755222c98795431aa2e7d453ab1e75a1.gif', //Nos da error de primeras al llamarlo de otro servidor, porque el servidor del que crea las imagenes solo se fia de su propio servidor
         webHtmlElementStrategy:
             WebHtmlElementStrategy.prefer, //Con esto ahora se ve la imagen
-        width: size.width*0.35,
+        width: size.width * 0.35,
         height: 150,
-        fit: BoxFit.cover //Que la imagen cubra todo ese "contenedor"
+        fit: BoxFit.cover, //Que la imagen cubra todo ese "contenedor"
+        loadingBuilder: (context, child, loadingProgress) {
+          if (loadingProgress == null) return child;
+          return Text('Estoy enviando una imagen');
+          /*return Center(
+            child: CircularProgressIndicator(
+              value: loadingProgress.expectedTotalBytes != null
+              ? loadingProgress.cumulativeBytesLoaded /loadingProgress.expectedTotalBytes!
+                  : null,
+            ),
+          );*/
+        },
       ),
     );
   }

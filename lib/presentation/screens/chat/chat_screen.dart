@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yesnoapp/presentation/widgets/chat/her_message_bubble.dart';
 import 'package:yesnoapp/presentation/widgets/chat/my_message_bubble.dart';
+import 'package:yesnoapp/presentation/widgets/shared/message_field_box.dart';
 
 //stles y aparece todo el codigo
 
@@ -40,7 +41,8 @@ class _ChatView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(
           horizontal: 10,
         ), //.symmetric y dentro horizontal para que sea solo a los lados
-        child: Column(
+        child: 
+        Column(
           //crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Expanded(
@@ -51,7 +53,7 @@ class _ChatView extends StatelessWidget {
                 },
               ),
             ),
-            // Text('Hola Mundo'),
+            MessageFieldBox(),
           ],
         ),
       ),
